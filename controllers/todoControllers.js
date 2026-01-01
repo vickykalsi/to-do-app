@@ -14,7 +14,7 @@ export function signupPage(req,res){
 }
 
 export function todoListPage(req,res){
-  res.redirect("/todo");
+  res.render("./todo",{list});
 }
 
 export function backToLoginPage(req,res){
@@ -23,5 +23,9 @@ export function backToLoginPage(req,res){
 
 export function newItem(req,res){
   list.push(req.body.new);
+  res.redirect("/todo");
+}
+
+export function seeListPage(req,res){
   res.redirect("/todo");
 }

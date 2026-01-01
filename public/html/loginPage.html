@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToDo App</title>
+  <link rel="stylesheet" href="./css/common.css">
 </head>
 <body>
-  <h1>Login</h1>
-  <p>Create an account</p>
-  <form method="post" action="/login">
+  <form method="post" action="/login" class="form-container">
+    <h1>Login</h1>
+    <p>Create an account</p>
     <label for="username">
       <input type="text" name="username" id="username" placeholder="username">
     </label>
     <label for="password">
       <input type="text" name="password" id="password" placeholder="password">
     </label>
-    <button type="submit">Submit</button>
-    <p>Don't have an account ? <a href="/sign-up">Sign up here</a></p>
+    <button type="submit" class="submit-btn">Submit</button>
+    <p>Don't have an account ? <a href="/sign-up" class="linkToSignup">Sign up here</a></p>
   </form>
 </body>
 </html>

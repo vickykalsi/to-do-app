@@ -4,19 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToDo App</title>
+  <link rel="stylesheet" href="./css/todo.css">
 </head>
 <body>
-  <h1>Here are your added to do items</h1>
-  <% if(list.length>0) {%>
-    <% for(let i=0;i<list.length;i++) {%>
-      <p><%= list[i] %></p>
+  <div class="top-container">
+    <h1>Here are your added to do items</h1>
+    <% if(list.length>0) {%>
+      <% for(let i=0;i<list.length;i++) {%>
+        <p><%= list[i] %></p>
+      <% } %>
     <% } %>
-  <% } %>
-  <form action="/todo" method="post">
-    <label for="new">
-      <input type="text" id="new" placeholder="a new to do item" name="new">
-      <button type="submit">Submit</button>
-    </label>
-  </form>
+  </div>
+    <form action="/todo" method="post" class="form-container">
+      <label for="new">
+        <input type="text" id="new" placeholder="a new to do item" name="new">
+          <button type="submit" class="submit-btn">Submit</button>
+      </label>
+    </form>
 </body>
 </html>
