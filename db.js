@@ -7,5 +7,7 @@ const pool=new Pool({
   database:"todo",
   password:process.env.DB_PASSWORD,
   host:"localhost",
-  port:5432
+  port:5432,
 });
+
+export default pool;
