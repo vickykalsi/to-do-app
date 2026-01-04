@@ -13,7 +13,7 @@ body{
   scrollbar-color: skyblue cadetblue;
 }
 
-.submit-btn{
+.submit-btn,.modify-btn,.delete-btn{
   background-color: skyblue;
   padding: 0.2vw 0.5vw;
   border-radius: 0.3vw;
@@ -30,13 +30,20 @@ body{
 
 .form-container{
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap:3vw;
+  gap:1vw;
   align-items: center;
 }
 
-.link-to-home{
+.anchor-container{
+  margin-top: 2vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap:1vw;
+}
+
+.anchor-container a{
+  text-decoration: none;
   color: black;
-  font-weight: 800;
 }

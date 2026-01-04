@@ -8,20 +8,25 @@
 </head>
 <body>
   <div class="top-container">
+    <p>Signed in as : <%= username %></p>
     <h1>Here are your added to do items</h1>
     <% if(list.length>0) {%>
       <% for(let i=0;i<list.length;i++) {%>
-        <p><%= list[i] %></p>
+        <p class="todo-item"><%= list[i] %></p>
       <% } %>
     <% } %>
-    <p>Signed in as : <%= username %></p>
   </div>
-    <form action="/todo" method="post" class="form-container">
-      <label for="new">
-        <input type="text" id="new" placeholder="a new to do item" name="new">
+  <form method="post" class="form-container">
+    <label for="new">
+      <input type="text" id="new" placeholder="a new to do item" name="new">
       </label>
-      <button type="submit" class="submit-btn">Submit</button>
-      <a href="/" class="link-to-home">Home Page</a>
-    </form>
+    <button type="submit" class="submit-btn" formaction="/todo">Submit</button>
+  </form>
+  <div class="anchor-container">
+    <a href="/modify-a-todo">Modify a todo</a>
+    <a href="/delete-a-todo">Delete a todo</a>
+    <a href="/delete-all-todos">Delete all todo</a>
+    <a href="/">Home Page</a>
+  </div>
 </body>
 </html>

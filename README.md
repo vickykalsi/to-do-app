@@ -1,8 +1,8 @@
 # To Do App
-- a simple todo fullstack app
+- a simple todo fullstack CRUD app
 
 ## Features
-- ability to create, read and save todos as per user profile
+- ability to create, read, modify, delete and save todos as per user profile
 - a simplified UI
 
 ## Tech Stack

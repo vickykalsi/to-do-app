@@ -74,3 +74,74 @@ export async function insertToDoPage(req,res){
 export async function todoPage(req,res){
   res.render("./todo",{list,username});
 }
+
+export async function modifyToDoPage(req,res){
+  try{
+    const response1=await pool.query(`select id from users where username=$1`,[username]);
+    const response2=await pool.query(`select todo from todos where todo=$1 AND user_id=$2`,[req.body.oldTodo,response1.rows[0].id]);
+    if(response2.rows.length===0){
+      res.redirect("/todo");
+    }
+    else{
+      await pool.query(`update todos set todo=$1 , updated_at=NOW() where todo=$2 AND user_id=$3`,[req.body.newTodo,req.body.oldTodo,response1.rows[0].id]);
+      for(let i=0;i<list.length;i++){
+        if(list[i]===req.body.oldTodo){
+          list[i]=req.body.newTodo;
+          break;
+        }
+      }
+      res.redirect("/todo");
+    }
+  }
+  catch(err){
+    console.error(err);
+  }
+}
+
+export async function deleteToDoPage(req,res){
+  try{
+    const response1=await pool.query(`select id from users where username=$1`,[username]);
+    const response2=await pool.query(`select todo from todos where todo=$1 AND user_id=$2`,[req.body.todo,response1.rows[0].id]);
+    if(response1.rows.length===0){
+      res.redirect("/todo");
+    }
+    else{
+      await pool.query("delete from todos where user_id=$1 and todo=$2",[response1.rows[0].id,req.body.todo]);
+      let index;
+      for(let i=0;i<list.length;i++){
+        if(list[i]===req.body.todo)
+          index=i;
+      }
+      list.splice(index,1);
+      res.redirect("/todo");
+    }
+  }
+  catch(err){
+    console.error(err);
+  }
+}
+
+export async function deleteAllPage(req,res){
+  try{
+    const response1=await pool.query(`select todo from todos where username=$1`,[username]);
+    if(response1.rows.length===0){
+      res.redirect("/todo");
+    }
+    else{
+      await pool.query(`delete from todos where username=$1`,[username]);
+      list=[];
+      res.redirect("/todo");
+    }
+  }
+  catch(err){
+    console.error(err);
+  }
+}
+
+export function modifyPage(req,res){
+  res.sendFile(path.join(__dirname,"../public","html","modify.html"));
+}
+
+export function deletePage(req,res){
+  res.sendFile(path.join(__dirname,"../public","html","delete.html"));
+}
