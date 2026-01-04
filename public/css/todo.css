@@ -35,3 +35,8 @@ body{
   gap:3vw;
   align-items: center;
 }
+
+.link-to-home{
+  color: black;
+  font-weight: 800;
+}

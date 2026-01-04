@@ -19,8 +19,9 @@ body{
   border-radius: 0.5vw;
 }
 
-.linkToSignup{
+.link-to-signup,.link-to-home{
   color: black;
+  font-weight: 800;
 }
 
 .submit-btn{
