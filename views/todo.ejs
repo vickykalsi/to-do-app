@@ -14,14 +14,15 @@
         <p><%= list[i] %></p>
       <% } %>
     <% } %>
-    <p>Signed in as : <%= user %></p>
+    <p>Signed in as : <%= username %></p>
   </div>
     <form action="/todo" method="post" class="form-container">
       <label for="new">
         <input type="text" id="new" placeholder="a new to do item" name="new">
-        <input type="hidden" name="username" value="<%= user %>">
+        <input type="hidden" name="username" value="<%= username %>">
       </label>
       <button type="submit" class="submit-btn">Submit</button>
     </form>
+    <a href="/">Home Page</a>
 </body>
 </html>
