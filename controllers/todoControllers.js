@@ -5,8 +5,7 @@ import bcrypt from "bcryptjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const list=[];
-let username;
+let username,list=[];
 
 export function loginPage(req,res){
   res.sendFile(path.join(__dirname,"../public","html","loginPage.html"));
@@ -36,7 +35,9 @@ export async function backToLoginPage(req,res){
 
 export async function displayToDoPage(req,res){
   try{
-    const response1=await pool.query(`select id,password_hash from users where username=$1`,[req.body.username]);
+    username=req.body.username;
+    list=[];
+    const response1=await pool.query(`select id,password_hash from users where username=$1`,[username]);
     if(response1.rows.length===0){
       res.redirect("/signup");
     }
@@ -46,11 +47,10 @@ export async function displayToDoPage(req,res){
         response2.rows.forEach(row=>{
           list.push(row.todo);
         })
-        username=req.body.username;
         res.render("./todo",{list,username});
       }
       else{
-        res.redirect("/login");
+        res.redirect("/");
       }
     }
   }
@@ -61,11 +61,10 @@ export async function displayToDoPage(req,res){
 
 export async function insertToDoPage(req,res){
   try{
-    const response1=await pool.query(`select id from users where username=$1`,[req.body.username]);
+    const response1=await pool.query(`select id from users where username=$1`,[username]);
     const response2=await pool.query(`insert into todos (user_id,todo) values ($1,$2) returning todo`,[response1.rows[0].id,req.body.new]);
     res.redirect("/todo");
     list.push(response2.rows[0].todo);
-    username=req.body.username;
   }
   catch(err){
     console.error(err);
