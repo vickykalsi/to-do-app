@@ -4,16 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToDo App</title>
+  <link rel="stylesheet" href="./css/modifyAndDelete.css">
 </head>
 <body>
   <form action="/modify-a-todo" method="post" class="form-container">
-    <label for="old-todo">Enter the todo you want to modify :
-      <input type="text" name="oldTodo" id="old-todo" autocomplete="off">
+    <label for="oldTodo">
+      <input type="text" name="oldTodo" id="oldTodo" autocomplete="off" placeholder="todo you want to modify">
     </label>
-    <label for="new-todo">Enter the new todo :
-      <input type="text" name="newTodo" id="new-todo" autocomplete="off">
+    <label for="newTodo">
+      <input type="text" name="newTodo" id="newTodo" autocomplete="off" placeholder="new modified todo">
     </label>
     <button type="submit" class="submit-btn">Modify it</button>
+    <div class="anchor-container">
+      <a href="/" class="link-to-home">Home Page</a>
+      <a href="/todo" class="link-to-todo">See your todos</a>
+    </div>
   </form>
 </body>
 </html>

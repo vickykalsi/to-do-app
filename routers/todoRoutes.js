@@ -12,6 +12,6 @@ router.get("/modify-a-todo",modifyPage);
 router.post("/modify-a-todo",modifyToDoPage);
 router.get("/delete-a-todo",deletePage);
 router.post("/delete-a-todo",deleteToDoPage);
-router.post("/delete-all-todos",deleteAllPage);
+router.get("/delete-all-todos",deleteAllPage);
 
 export default router;

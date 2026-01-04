@@ -123,12 +123,13 @@ export async function deleteToDoPage(req,res){
 
 export async function deleteAllPage(req,res){
   try{
-    const response1=await pool.query(`select todo from todos where username=$1`,[username]);
-    if(response1.rows.length===0){
+    const response1=await pool.query(`select id from users where username=$1`,[username]);
+    const response2=await pool.query(`select todo from todos where user_id=$1`,[response1.rows[0].id]);
+    if(response2.rows.length===0){
       res.redirect("/todo");
     }
     else{
-      await pool.query(`delete from todos where username=$1`,[username]);
+      await pool.query(`delete from todos where user_id=$1`,[response1.rows[0].id]);
       list=[];
       res.redirect("/todo");
     }
