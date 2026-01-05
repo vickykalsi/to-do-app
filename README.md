@@ -6,7 +6,7 @@
 - a simplified UI
 
 ## Tech Stack
-- Frontend : HTML,EJS,CSS and JS
+- Frontend : EJS,CSS and JS
 - Backend : Node.js and Express
 - Database : PostgreSQL
 

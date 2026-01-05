@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="./css/loginAndSignup.css">
 </head>
 <body>
-  <form method="post" action="/signup" class="form-container">
-    <h1>Sign up here</h1>
+  <form method="post" action="/login" class="form-container">
+    <h1>Login to see your to do list</h1>
     <label for="username">
       <input type="text" name="username" id="username" placeholder="username" autocomplete="off">
     </label>
@@ -16,7 +16,10 @@
       <input type="password" name="password" id="password" placeholder="password" autocomplete="off">
     </label>
     <button type="submit" class="submit-btn">Submit</button>
-    <a href="/" class="link-to-home">Home page</a>
+    <p>Don't have an account ? <a href="/signup" class="link-to-signup">Sign up here</a></p>
+    <% if(locals.info){ %>
+      <p class="info-text"><%= info %></p>
+    <% } %>
   </form>
 </body>
 </html>

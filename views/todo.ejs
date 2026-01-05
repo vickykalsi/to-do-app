@@ -20,7 +20,7 @@
     <label for="new">
       <input type="text" id="new" placeholder="a new to do item" name="new" autocomplete="off">
       </label>
-    <button type="submit" class="submit-btn" formaction="/todo">Submit</button>
+    <button type="submit" class="submit-btn" formaction="/todo">Add</button>
   </form>
   <div class="anchor-container">
     <a href="/modify-a-todo">Modify a todo</a>
@@ -28,5 +28,8 @@
     <a href="/delete-all-todos">Delete all todo</a>
     <a href="/">Home Page</a>
   </div>
+  <% if(locals.info){ %>
+      <p class="info-text"><%= info %></p>
+  <% } %>
 </body>
 </html>

@@ -5,7 +5,7 @@ body{
 
 #oldTodo , #newTodo , #todo{
   background-color: cadetblue;
-  padding: 0.3vw;
+  padding: 1vw;
   text-align: center;
   font-size: 1rem;
   border-radius: 0.5vw;
