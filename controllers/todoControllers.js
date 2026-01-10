@@ -41,9 +41,8 @@ export async function authenticateUser(req, res) {
     }
     else {
       if (await bcrypt.compare(req.body.password, response1.rows[0].password_hash)) {
-        jwt.sign({ username, password_hash }, process.env.JWT_SECRET_KEY, (err, token) => {
-          res.cookie("token", token, { httpOnly: true });
-        });
+        var token = jwt.sign({ username }, process.env.JWT_SECRET_KEY);
+        res.cookie("token", token, { httpOnly: true });
         res.redirect("/auth/todos");
       }
       else {
@@ -59,7 +58,7 @@ export async function authenticateUser(req, res) {
 export async function displayToDoPage(req, res) {
   try {
     list = [];
-    const response1=await pool.query(`select id from users where username=$1`,[username]);
+    const response1 = await pool.query(`select id from users where username=$1`, [username]);
     const response2 = await pool.query(`select todo from todos where user_id=$1`, [response1.rows[0].id]);
     response2.rows.forEach(row => {
       list.push(row.todo);
