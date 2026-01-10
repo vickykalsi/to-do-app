@@ -42,7 +42,7 @@ export async function authenticateUser(req, res) {
     else {
       if (await bcrypt.compare(req.body.password, response1.rows[0].password_hash)) {
         var token = jwt.sign({ username }, process.env.JWT_SECRET_KEY);
-        res.cookie("token", token, { httpOnly: true });
+        res.cookie("token", token, { httpOnly: true, secure: false, sameSite: "lax" });
         res.redirect("/auth/todos");
       }
       else {
@@ -186,4 +186,9 @@ export async function deletePage(req, res) {
   catch (err) {
     console.error(err);
   }
+}
+
+export function logoutPage(req, res) {
+  res.clearCookie("token", { httpOnly: true, secure: false, sameSite: "lax" });
+  res.redirect("/");
 }
