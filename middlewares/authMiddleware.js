@@ -12,7 +12,7 @@ export function authMiddleware(req, res, next) {
       if (err)
         return res.render("./loginPage", { info: "Session expired!, please login again" });
       else
-        return next();
+        next();
     });
   }
 }
