@@ -1,11 +1,12 @@
 import express from "express";
-import { loginPage,signupPage,backToLoginPage,displayToDoPage,insertToDoPage,todoPage,modifyToDoPage,deleteToDoPage,deleteAllPage,modifyPage,deletePage } from "../controllers/todoControllers.js";
+import { loginPage,signupPage,backToLoginPage,displayToDoPage,insertToDoPage,todoPage,modifyToDoPage,deleteToDoPage,deleteAllPage,modifyPage,deletePage, authenticateUser } from "../controllers/todoControllers.js";
 const router=express.Router();
 
 router.get("/",loginPage);
 router.get("/signup",signupPage);
 router.post("/signup",backToLoginPage);
-router.post("/login",displayToDoPage);
+router.post("/login",authenticateUser);
+router.get("/auth/todos",displayToDoPage);
 router.get("/todo",todoPage);
 router.post("/todo",insertToDoPage);
 router.get("/modify-a-todo",modifyPage);

@@ -1,5 +1,8 @@
-import pool from "../db.js";
+import pool from "../db/db.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import env from "dotenv";
+env.config();
 
 let username, list = [], info;
 
@@ -29,26 +32,39 @@ export async function backToLoginPage(req, res) {
   }
 }
 
-export async function displayToDoPage(req, res) {
+export async function authenticateUser(req, res) {
   try {
     username = req.body.username;
-    list = [];
     const response1 = await pool.query(`select id,password_hash from users where username=$1`, [username]);
     if (response1.rows.length === 0) {
       res.render("./signupPage", { info: "you have to first register then log in to save your todos" });
     }
     else {
       if (await bcrypt.compare(req.body.password, response1.rows[0].password_hash)) {
-        const response2 = await pool.query(`select todo from todos where user_id=$1`, [response1.rows[0].id]);
-        response2.rows.forEach(row => {
-          list.push(row.todo);
-        })
-        res.render("./todo", { list, username });
+        jwt.sign({ username, password_hash }, process.env.JWT_SECRET_KEY, (err, token) => {
+          res.cookie("token", token, { httpOnly: true });
+        });
+        res.redirect("/auth/todos");
       }
       else {
         res.render("./loginPage", { info: "kindly enter correct credentials" });
       }
     }
+  }
+  catch (err) {
+    console.error(err);
+  }
+}
+
+export async function displayToDoPage(req, res) {
+  try {
+    list = [];
+    const response1=await pool.query(`select id from users where username=$1`,[username]);
+    const response2 = await pool.query(`select todo from todos where user_id=$1`, [response1.rows[0].id]);
+    response2.rows.forEach(row => {
+      list.push(row.todo);
+    })
+    res.render("./todo", { list, username });
   }
   catch (err) {
     console.error(err);
